@@ -7,6 +7,17 @@
     "active": true,
     "createdAt": "2026-10-13T13:46:46.418Z",
     "updatedAt": "2026-10-13T13:46:46.418Z",
-    "lastLoginAt": "2026-11-26T13:19:55.278Z"
+    "lastLoginAt": "2026-12-25T15:30:50.241Z"
+  },
+  {
+    "id": "usr-1795699660076",
+    "name": "Omar",
+    "role": "manager",
+    "email": "omar@laptoppointbd.com",
+    "active": true,
+    "createdAt": "2026-11-26T13:27:40.076Z",
+    "updatedAt": "2026-11-26T13:27:40.076Z",
+    "lastLoginAt": "2026-11-26T13:28:02.560Z",
+    "passwordHash": "f8a3afa2f3a46d68e3f008efc60ce400:f02859a9b896f6e8b12bb237484b9e7c6204ad08e9746d670759c192dda79ac05c62c0180e5ae12912d76bf3966dca339ee4a54615e4b8c29f9799a6adf034ed"
   }
 ]
