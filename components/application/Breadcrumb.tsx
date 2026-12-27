@@ -23,6 +23,7 @@ const Breadcrumb = () => {
     about: "About Us",
     contact: "Contact",
     accessories: "Accessories",
+    emi: "EMI",
   };
 
   const breadcrumbs = pathSegments.map((segment, index) => {

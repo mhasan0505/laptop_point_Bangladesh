@@ -61,7 +61,7 @@ const superDealMarqueeItems = [
     icon: "💳",
     tag: "0% EMI",
     text: "3 to 12 Months Flexible EMI Available on 30+ Banks",
-    href: "/EMI",
+    href: "/emi",
   },
   {
     icon: "🛡️",

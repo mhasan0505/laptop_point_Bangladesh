@@ -30,7 +30,7 @@ test("Phase 7: UX, Accessibility, Performance, and SEO Verification", async (t) 
       `${baseUrl}/privacy`,
       `${baseUrl}/returns`,
       `${baseUrl}/shipping`,
-      `${baseUrl}/EMI`,
+      `${baseUrl}/emi`,
     ];
 
     for (const req of requiredUrls) {

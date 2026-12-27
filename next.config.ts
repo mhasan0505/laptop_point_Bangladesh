@@ -103,7 +103,7 @@ const nextConfig: NextConfig = {
       // Convenience aliases
       {
         source: "/payment-methods",
-        destination: "/EMI",
+        destination: "/emi",
         permanent: true,
       },
       {

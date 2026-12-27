@@ -545,7 +545,7 @@ export default function ProductEMICalculator({
               </span>
             </div>
             <Link
-              href="/EMI"
+              href="/emi"
               className="font-bold text-primary hover:underline shrink-0"
             >
               Full EMI Terms & FAQ →

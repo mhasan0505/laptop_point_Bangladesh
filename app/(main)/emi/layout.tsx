@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "Calculate EMI for laptop purchases. Check interest rates, supported banks, and payment plans starting from ৳5,000.",
   alternates: {
-    canonical: "https://laptoppointbd.com/EMI",
+    canonical: "https://laptoppointbd.com/emi",
   },
 };
 

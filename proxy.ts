@@ -16,6 +16,18 @@ const isProtectedApi = (pathname: string, method: string) =>
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Redirect legacy uppercase /EMI route variants to canonical lowercase /emi
+  // without triggering Next.js case-insensitive redirect loops.
+  if (pathname.toLowerCase() === "/emi") {
+    if (pathname !== "/emi") {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = "/emi";
+      return NextResponse.redirect(redirectUrl, 308);
+    }
+    return NextResponse.next();
+  }
+
   const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value;
   const isAuthenticated = await verifyAdminSession(token);
 
@@ -41,6 +53,7 @@ export async function proxy(request: NextRequest) {
 // invocations on public pages, images, and static assets.
 export const config = {
   matcher: [
+    "/EMI",
     "/admin",
     "/admin/:path*",
     "/api/admin",

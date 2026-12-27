@@ -75,7 +75,7 @@ const rawNavigationLinks: NavItem[] = [
       { name: "Laptop Bags & Sleeves", href: "/accessories?category=bags-sleeves" },
     ],
   },
-  { name: "EMI", href: "/EMI" },
+  { name: "EMI", href: "/emi" },
 ];
 
 export const navigationLinks: NavItem[] = rawNavigationLinks

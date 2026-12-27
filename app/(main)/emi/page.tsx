@@ -5,7 +5,7 @@ export const metadata = {
   title: "EMI Information | Laptop Point Bangladesh",
   description: "Calculate and explore bank EMI plans for laptops and workstations.",
   alternates: {
-    canonical: "https://laptoppointbd.com/EMI",
+    canonical: "https://laptoppointbd.com/emi",
   },
 };
 

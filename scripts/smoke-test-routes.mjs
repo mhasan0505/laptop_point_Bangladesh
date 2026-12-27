@@ -50,7 +50,7 @@ async function runRealHttpSmokeTests() {
     "/terms",
     "/returns",
     "/shipping",
-    "/EMI",
+    "/emi",
     "/power-deal",
     "/admin/login",
   ];
@@ -69,7 +69,8 @@ async function runRealHttpSmokeTests() {
   console.log("\n3. Checking redirects...");
   const redirects = [
     { from: "/login", expectedLocation: "/admin/login", status: 307 },
-    { from: "/payment-methods", expectedLocation: "/EMI", status: 308 },
+    { from: "/EMI", expectedLocation: "/emi", status: 308 },
+    { from: "/payment-methods", expectedLocation: "/emi", status: 308 },
     { from: "/about", expectedLocation: "/contact", status: 308 },
     { from: "/privacy-policy", expectedLocation: "/privacy", status: 308 },
     { from: "/order-tracking", expectedLocation: "/track-order", status: 308 },

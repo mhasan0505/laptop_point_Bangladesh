@@ -35,7 +35,7 @@ export async function resolve(specifier, context, nextResolve) {
     return {
       format: "module",
       shortCircuit: true,
-      url: "data:text/javascript,export class NextResponse extends Response { static json(body, init = {}) { const headers = new Headers(init.headers); headers.set('content-type', 'application/json'); return new Response(JSON.stringify(body), { ...init, headers }); } }; export class NextRequest extends Request {};",
+      url: "data:text/javascript,export class NextResponse extends Response { static json(body, init = {}) { const headers = new Headers(init.headers); headers.set('content-type', 'application/json'); return new Response(JSON.stringify(body), { ...init, headers }); } static redirect(url, status = 307) { return new Response(null, { status, headers: { location: url.toString() } }); } static next() { return new Response(null, { status: 200 }); } }; export class NextRequest extends Request { constructor(input, init) { super(input, init); const parsed = new URL(this.url); parsed.clone = () => new URL(parsed.toString()); this.nextUrl = parsed; this.cookies = { get: () => undefined }; } };",
     };
   }
 

@@ -7,6 +7,7 @@ import path from "node:path";
 await import("../lib/register.mjs");
 
 const { default: nextConfig } = await import("../../next.config.ts");
+const { proxy, config: proxyConfig } = await import("../../proxy.ts");
 const { getStorefrontContact, getStorefrontCommerce } = await import("../../lib/public-content.ts");
 const { StoreProfileSchema, SeoSchema } = await import("../../lib/settings-base.ts");
 
@@ -82,7 +83,7 @@ test("Phase 6: Content, Legal, and Brand Readiness Verification", async (t) => {
       assert.equal(found.permanent, true, `Redirect for ${src} must be permanent (301)`);
     };
 
-    checkRedirect("/payment-methods", "/EMI");
+    checkRedirect("/payment-methods", "/emi");
     checkRedirect("/warranty", "/returns");
     checkRedirect("/delivery", "/shipping");
     checkRedirect("/about", "/contact");
@@ -97,5 +98,26 @@ test("Phase 6: Content, Legal, and Brand Readiness Verification", async (t) => {
     assert.ok(commerce.currencySymbol === "৳" || commerce.currency === "BDT");
     assert.ok(Array.isArray(commerce.deliveryZones));
     assert.ok(commerce.deliveryZones.length >= 2);
+  });
+
+  await t.test("6. Legacy /EMI case-normalization redirect in proxy.ts", async () => {
+    assert.ok(
+      Array.isArray(proxyConfig.matcher) && proxyConfig.matcher.includes("/EMI"),
+      "proxy matcher must include /EMI"
+    );
+
+    const { NextRequest } = await import("next/server");
+
+    const upperRes = await proxy(new NextRequest("https://laptoppointbd.com/EMI?source=test"));
+    assert.equal(upperRes.status, 308, "/EMI must permanently redirect with HTTP 308");
+    assert.equal(
+      upperRes.headers.get("location"),
+      "https://laptoppointbd.com/emi?source=test",
+      "/EMI redirect must normalize path to /emi while preserving query params"
+    );
+
+    const lowerRes = await proxy(new NextRequest("https://laptoppointbd.com/emi"));
+    assert.equal(lowerRes.status, 200, "/emi must pass through without redirecting");
+    assert.equal(lowerRes.headers.get("location"), null, "/emi must not redirect");
   });
 });

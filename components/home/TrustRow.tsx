@@ -27,7 +27,7 @@ export default function TrustRow({
       icon: CreditCard,
       title: "Flexible Payment",
       description: "bKash, Nagad, Visa, Mastercard & Cash on Delivery",
-      href: "/EMI",
+      href: "/emi",
     },
     {
       icon: MapPin,
